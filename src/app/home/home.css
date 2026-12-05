@@ -1,6 +1,19 @@
 .hero {
-  background: radial-gradient(circle at 80% 40%, rgba(230, 57, 155, 0.22), transparent 45%);
-  overflow: hidden;
+  /* image lives in public/, served from the site root */
+  background:
+    linear-gradient(90deg, rgba(7, 7, 7, 0.85) 0%, rgba(7, 7, 7, 0.4) 45%, transparent 70%),
+    url('/main%20page%20background%20image.jpg') right center / cover no-repeat;
+  min-height: 640px;
+  display: flex;
+  align-items: center;
+}
+.hero > .container { width: 100%; }
+@media (max-width: 991px) {
+  .hero {
+    background:
+      linear-gradient(rgba(7, 7, 7, 0.75), rgba(7, 7, 7, 0.75)),
+      url('/main%20page%20background%20image.jpg') 70% center / cover no-repeat;
+  }
 }
 .eyebrow { color: var(--pink); letter-spacing: 4px; font-size: 13px; }
 .hero-title { font-size: clamp(3rem, 6vw, 5rem); font-weight: 700; line-height: 1.05; }
@@ -24,42 +37,6 @@
   background: var(--pink);
   color: #fff;
 }
-.hero-art { position: relative; height: 460px; }
-.glow {
-  position: absolute;
-  inset: 30px 20px 30px 60px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #fbe9ee 0%, #f2b8cf 45%, rgba(230, 57, 155, 0.15) 70%, transparent 72%);
-}
-.cart {
-  position: absolute;
-  left: 32%;
-  top: 33%;
-  font-size: 190px;
-  color: #1a1a1a;
-  filter: drop-shadow(0 20px 20px rgba(0, 0, 0, 0.5));
-}
-.bag {
-  position: absolute;
-  left: 45%;
-  top: 18%;
-  font-size: 110px;
-  color: #0b0b0b;
-  transform: rotate(-8deg);
-}
-.petal {
-  position: absolute;
-  width: 60px;
-  height: 60px;
-  background: radial-gradient(circle at 30% 30%, #ff7cc4, var(--pink) 60%, #8a1458);
-  border-radius: 0 60% 0 60%;
-  box-shadow: 0 0 25px rgba(230, 57, 155, 0.7);
-}
-.p1 { top: 40px; right: 30px; transform: rotate(20deg); }
-.p2 { top: 140px; right: 0; width: 80px; height: 80px; }
-.p3 { bottom: 60px; right: 40px; transform: rotate(-30deg); }
-.p4 { bottom: 40px; left: 80px; width: 44px; height: 44px; }
-.p5 { top: 70px; left: 70px; width: 26px; height: 26px; transform: rotate(60deg); }
 .tool { min-height: 84px; }
 .steps { border-radius: 60px 16px 16px 60px; }
 .step { position: relative; }

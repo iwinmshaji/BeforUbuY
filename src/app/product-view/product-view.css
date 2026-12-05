@@ -1,0 +1,45 @@
+.ring {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: conic-gradient(var(--c) calc(var(--p) * 1%), #222 0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ring span {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: var(--card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  font-weight: 700;
+}
+.best-row td { color: var(--pink) !important; }
+.chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  height: 220px;
+}
+.col-bar {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  text-align: center;
+}
+.bar {
+  width: 100%;
+  max-width: 44px;
+  margin: 4px 0;
+  border-radius: 8px 8px 0 0;
+  background: linear-gradient(#ff7cc4, var(--pink-dark));
+}
+.review { border-top: 1px solid #262626; padding: 10px 0; }

@@ -1,0 +1,153 @@
+@if (product(); as p) {
+  @let best = productService.best(p);
+  @let verdict = productService.verdict(p);
+  <section class="page-head">
+    <div class="container">
+      <a routerLink="/search" class="text-muted-by small"><i class="fa-solid fa-arrow-left"></i> Back to search</a>
+      <div class="row g-4 mt-1 align-items-center">
+        <div class="col-md-4">
+          <img [src]="p.image" [alt]="p.name" class="product-img rounded-4" height="300" />
+        </div>
+        <div class="col-md-8">
+          <span class="badge-by">{{ p.category }}</span>
+          <h1 class="serif fw-bold mt-2">{{ p.name }}</h1>
+          <p class="text-muted-by">by {{ p.brand }} · <i class="fa-solid fa-star text-warning"></i> {{ p.rating }} ({{ p.reviewCount | number }} reviews)</p>
+          <p class="mb-1">Best price</p>
+          <h2 class="fw-bold text-pink">₹{{ best.price | number }} <small class="fs-6 text-white">on {{ best.store }}</small></h2>
+          <p class="small text-muted-by">You save up to ₹{{ productService.saving(p) | number }} vs the costliest store.</p>
+          <div class="d-flex flex-wrap gap-2">
+            <button class="btn btn-pink" (click)="productService.toggleCompare(p.id)">
+              @if (productService.compareIds().includes(p.id)) { <i class="fa-solid fa-check me-1"></i> In Compare } @else { <i class="fa-solid fa-plus me-1"></i> Add to Compare }
+            </button>
+            <a routerLink="/compare" class="btn btn-outline-by">Open Compare</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="row g-4">
+      <!-- verdict -->
+      <div class="col-lg-4">
+        <div class="by-card p-4 h-100 text-center">
+          <h5 class="fw-semibold"><i class="fa-solid fa-wand-magic-sparkles text-pink"></i> Should you buy it?</h5>
+          <div class="ring mx-auto my-3" [style.--p]="verdict.score" [style.--c]="verdict.color">
+            <span>{{ verdict.score }}</span>
+          </div>
+          <h4 [style.color]="verdict.color">{{ verdict.label }}</h4>
+          <small class="text-muted-by">Based on rating, current price vs the 6-month average, and discounts.</small>
+        </div>
+      </div>
+
+      <!-- price comparison -->
+      <div class="col-lg-8">
+        <div class="by-card p-4 h-100">
+          <h5 class="fw-semibold mb-3"><i class="fa-solid fa-scale-balanced text-pink"></i> Price Comparison</h5>
+          <div class="table-responsive">
+            <table class="table table-by align-middle mb-0">
+              <thead><tr><th>Store</th><th>Price</th><th>Discount</th><th>Stock</th></tr></thead>
+              <tbody>
+                @for (s of p.prices; track s.store) {
+                  <tr [class.best-row]="s === best">
+                    <td>{{ s.store }} @if (s === best) { <span class="badge-by ms-1">Lowest</span> }</td>
+                    <td class="fw-semibold">₹{{ s.price | number }}</td>
+                    <td>{{ s.discount }}% off</td>
+                    <td>
+                      @if (s.inStock) { <span class="text-success">In stock</span> } @else { <span class="text-danger">Out of stock</span> }
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- price history + alert -->
+      <div class="col-lg-7">
+        <div class="by-card p-4 h-100">
+          <h5 class="fw-semibold mb-4"><i class="fa-solid fa-chart-line text-pink"></i> Price History (6 months)</h5>
+          <div class="chart">
+            @for (h of history(); track h.month) {
+              <div class="col-bar">
+                <small>₹{{ (h.price / 1000).toFixed(1) }}k</small>
+                <div class="bar" [style.height.%]="h.height"></div>
+                <small class="text-muted-by">{{ h.month }}</small>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="cream-card p-4 h-100">
+          <h5 class="fw-bold"><i class="fa-solid fa-bell"></i> Price Drop Alert</h5>
+          <p class="small">Set your target price. We'll flag it on your alerts page when the best price drops to it.</p>
+          @if (alert(); as a) {
+            <p class="small fw-semibold">Current alert: ₹{{ a.target | number }}</p>
+          }
+          <div class="input-group">
+            <span class="input-group-text">₹</span>
+            <input #target type="number" min="1" class="form-control" [placeholder]="best.price - 2000" aria-label="Target price" />
+            <button class="btn btn-dark" (click)="saveAlert(target.value)">Set Alert</button>
+          </div>
+          @if (alertMessage) {
+            <p class="small mt-2 mb-0 fw-medium">{{ alertMessage }}</p>
+          }
+        </div>
+      </div>
+
+      <!-- specs + warranty -->
+      <div class="col-lg-6">
+        <div class="by-card p-4 h-100">
+          <h5 class="fw-semibold mb-3"><i class="fa-solid fa-list text-pink"></i> Specifications</h5>
+          <table class="table table-by mb-3">
+            <tbody>
+              @for (spec of p.specs | keyvalue: noSort; track spec.key) {
+                <tr><th>{{ spec.key }}</th><td>{{ spec.value }}</td></tr>
+              }
+            </tbody>
+          </table>
+          <p class="mb-0"><i class="fa-solid fa-shield-heart text-pink me-2"></i><strong>Warranty:</strong> {{ p.warranty }}</p>
+        </div>
+      </div>
+
+      <!-- pros cons + reviews -->
+      <div class="col-lg-6">
+        <div class="by-card p-4 h-100">
+          <h5 class="fw-semibold mb-3"><i class="fa-solid fa-comments text-pink"></i> What Customers Say</h5>
+          <div class="row mb-3">
+            <div class="col-6">
+              @for (pro of p.pros; track pro) {
+                <p class="small mb-1"><i class="fa-solid fa-thumbs-up text-success me-2"></i>{{ pro }}</p>
+              }
+            </div>
+            <div class="col-6">
+              @for (con of p.cons; track con) {
+                <p class="small mb-1"><i class="fa-solid fa-thumbs-down text-danger me-2"></i>{{ con }}</p>
+              }
+            </div>
+          </div>
+          @for (r of p.reviews; track r.user) {
+            <div class="review">
+              <div class="d-flex justify-content-between">
+                <strong class="small">{{ r.user }}</strong>
+                <span class="small text-warning">
+                  @for (s of [1, 2, 3, 4, 5]; track s) {
+                    <i [class]="s <= r.rating ? 'fa-solid fa-star' : 'fa-regular fa-star'"></i>
+                  }
+                </span>
+              </div>
+              <p class="small text-muted-by mb-0">{{ r.text }}</p>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+} @else {
+  <section class="container text-center py-5">
+    <h2 class="serif">Product not found</h2>
+    <a routerLink="/search" class="btn btn-pink mt-3">Search Products</a>
+  </section>
+}

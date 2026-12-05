@@ -1,0 +1,139 @@
+<!-- hero -->
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6 py-5">
+        <p class="eyebrow">SHOP SMARTER · SPEND BETTER</p>
+        <h1 class="hero-title serif">Check Before <br />You <span class="text-pink">Buy.</span></h1>
+        <p class="lead opacity-75 my-4">
+          Compare prices, analyze products, and get honest insights before you make a purchase.
+        </p>
+        <form class="search-box" (ngSubmit)="search()">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input name="q" [(ngModel)]="query" placeholder="Search a product (e.g. iPhone 16, Laptop...)" aria-label="Search a product" />
+          <button type="submit" aria-label="Search"><i class="fa-solid fa-arrow-right"></i></button>
+        </form>
+        <div class="d-flex flex-wrap gap-4 mt-4 small">
+          <span><i class="fa-solid fa-bolt me-2"></i>Instant Results</span>
+          <span><i class="fa-solid fa-shield-halved me-2"></i>Trusted Info</span>
+          <span><i class="fa-solid fa-chart-column me-2"></i>Smart Comparison</span>
+        </div>
+      </div>
+      <div class="col-lg-6 d-none d-lg-block">
+        <div class="hero-art">
+          <div class="glow"></div>
+          <i class="fa-solid fa-cart-shopping cart"></i>
+          <i class="fa-solid fa-bag-shopping bag"></i>
+          @for (p of [1, 2, 3, 4, 5]; track p) {
+            <span class="petal p{{ p }}"></span>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- tools -->
+<section class="container py-5">
+  <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-4">
+    <div>
+      <span class="title-line"></span>
+      <h2 class="section-title mb-1">Our <span class="text-pink">Popular</span> Tools</h2>
+      <p class="text-muted-by mb-0">Quick tools to help you make informed decisions.</p>
+    </div>
+    <a routerLink="/search" class="btn btn-outline-by">View All Tools <i class="fa-solid fa-arrow-right ms-2"></i></a>
+  </div>
+  <div class="row g-3">
+    <div class="col-lg-8">
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
+        @for (tool of tools; track tool.name) {
+          <div class="col">
+            <a [routerLink]="tool.link" class="by-card tool d-flex align-items-center gap-3 p-3 text-white h-100">
+              <i [class]="tool.icon + ' fs-2 text-pink'"></i>
+              <span class="fw-medium">{{ tool.name }}</span>
+            </a>
+          </div>
+        }
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="cream-card p-4 h-100">
+        <span class="title-line"></span>
+        <h4 class="fw-bold">Don't overpay again.</h4>
+        <p>Get the best deals and make smarter choices.</p>
+        <a routerLink="/deals" class="btn btn-dark rounded-pill px-4">Start Checking <i class="fa-solid fa-arrow-right ms-2"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- trending -->
+<section class="container py-4">
+  <span class="title-line"></span>
+  <h2 class="section-title mb-4">Trending <span class="text-pink">Checks</span></h2>
+  <div class="row g-3">
+    @for (p of trending; track p.id) {
+      <div class="col-sm-6 col-lg-3">
+        <a [routerLink]="['/products', p.id]" class="by-card d-block overflow-hidden text-white h-100">
+          <img [src]="p.image" [alt]="p.name" class="product-img" height="170" />
+          <div class="p-3">
+            <small class="text-muted-by">{{ p.brand }}</small>
+            <h6 class="fw-semibold">{{ p.name }}</h6>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="fw-bold text-pink">₹{{ productService.best(p).price | number }}</span>
+              <span class="badge-by">{{ productService.verdict(p).score }}/100</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- how it works -->
+<section class="container py-5">
+  <div class="row align-items-center g-4">
+    <div class="col-lg-4">
+      <span class="title-line"></span>
+      <h2 class="section-title">How It Works</h2>
+      <p class="text-muted-by">Just 3 simple steps to shop smarter.</p>
+    </div>
+    <div class="col-lg-8">
+      <div class="steps by-card p-4">
+        <div class="row g-4">
+          @for (step of steps; track step.title; let i = $index) {
+            <div class="col-md-4 text-center step">
+              <span class="num">{{ i + 1 }}</span>
+              <i [class]="step.icon + ' fs-2 my-3 d-block'"></i>
+              <h5 class="fw-semibold">{{ step.title }}</h5>
+              <small class="text-muted-by">{{ step.text }}</small>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- stats + cta -->
+<section class="container">
+  <div class="row g-3">
+    <div class="col-lg-7">
+      <div class="by-card p-4 h-100 d-flex justify-content-around align-items-center text-center">
+        @for (s of stats; track s.label) {
+          <div>
+            <i [class]="s.icon + ' text-pink fs-4'"></i>
+            <h3 class="fw-bold mt-2 mb-0">{{ s.value }}</h3>
+            <small class="text-muted-by">{{ s.label }}</small>
+          </div>
+        }
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="cream-card p-4 h-100">
+        <h3 class="serif fw-bold">Shop Smarter.<br />Live Better.</h3>
+        <a routerLink="/search" class="btn btn-pink mt-2">Start Checking Now <i class="fa-solid fa-arrow-right ms-2"></i></a>
+      </div>
+    </div>
+  </div>
+</section>

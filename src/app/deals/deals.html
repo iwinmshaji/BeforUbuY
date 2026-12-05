@@ -1,0 +1,33 @@
+<section class="page-head">
+  <div class="container">
+    <span class="title-line"></span>
+    <h1 class="section-title">Best <span class="text-pink">Deals</span> Today</h1>
+    <p class="text-muted-by">Biggest discounts across stores, sorted for you. Prices tagged "6-month low" are a great time to buy.</p>
+  </div>
+</section>
+
+<section class="container">
+  <div class="row g-4">
+    @for (d of deals; track d.product.id) {
+      <div class="col-md-6 col-lg-4">
+        <a [routerLink]="['/products', d.product.id]" class="by-card d-block overflow-hidden text-white h-100 position-relative">
+          <span class="off">{{ d.top.discount }}% OFF</span>
+          <img [src]="d.product.image" [alt]="d.product.name" class="product-img" height="190" />
+          <div class="p-3">
+            <h6 class="fw-semibold">{{ d.product.name }}</h6>
+            <p class="mb-1"><span class="fs-5 fw-bold text-pink">₹{{ d.best.price | number }}</span> <small class="text-muted-by">on {{ d.best.store }}</small></p>
+            <small class="text-muted-by d-block">Top discount at {{ d.top.store }}</small>
+            <div class="d-flex flex-wrap gap-2 mt-2">
+              @if (d.drop > 0) {
+                <span class="badge-by"><i class="fa-solid fa-arrow-trend-down"></i> ₹{{ d.drop | number }} cheaper than Jul</span>
+              }
+              @if (d.lowest) {
+                <span class="badge-by low"><i class="fa-solid fa-fire"></i> 6-month low</span>
+              }
+            </div>
+          </div>
+        </a>
+      </div>
+    }
+  </div>
+</section>

@@ -1,0 +1,7 @@
+.compare-float {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 10;
+  box-shadow: 0 8px 30px rgba(230, 57, 155, 0.5);
+}

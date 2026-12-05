@@ -1,0 +1,49 @@
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" routerLink="/">
+      <i class="fa-solid fa-bag-shopping fs-3"></i>
+      <span class="fs-4">BeforeYou<span class="text-pink fw-semibold">Buy</span></span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#bybNav" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="bybNav">
+      <ul class="navbar-nav mx-auto gap-lg-3 align-items-lg-center">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Tools</a>
+          <ul class="dropdown-menu dropdown-menu-dark">
+            @for (tool of tools; track tool.name) {
+              <li><a class="dropdown-item" [routerLink]="tool.link"><i [class]="tool.icon + ' text-pink me-2'"></i>{{ tool.name }}</a></li>
+            }
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/compare" routerLinkActive="active">
+            Compare
+            @if (productService.compareIds().length) {
+              <span class="count">{{ productService.compareIds().length }}</span>
+            }
+          </a>
+        </li>
+        <li class="nav-item"><a class="nav-link" routerLink="/deals" routerLinkActive="active">Deals</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/alerts" routerLinkActive="active">Price Alerts</a></li>
+      </ul>
+
+      <div class="d-flex align-items-center gap-2">
+        <a routerLink="/search" class="icon-btn" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></a>
+        @if (auth.currentUser(); as user) {
+          <span class="small mx-2">Hi, <span class="text-pink">{{ user.name }}</span></span>
+          <button class="btn btn-outline-by btn-sm" (click)="logout()">Logout</button>
+        } @else {
+          <a class="btn btn-outline-by btn-sm" routerLink="/login">Login</a>
+          <a class="btn btn-pink btn-sm" routerLink="/register">Get Started <i class="fa-solid fa-arrow-right ms-1"></i></a>
+        }
+      </div>
+    </div>
+  </div>
+</nav>

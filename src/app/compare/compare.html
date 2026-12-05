@@ -1,0 +1,80 @@
+<section class="page-head">
+  <div class="container">
+    <span class="title-line"></span>
+    <h1 class="section-title">Compare <span class="text-pink">Products</span></h1>
+    <p class="text-muted-by">Pick up to 3 products and see them side by side. Winners are highlighted.</p>
+    @if (selected().length < 3) {
+      <select #pick class="form-select by-input mt-3 picker" (change)="add(pick.value); pick.value = ''" aria-label="Add a product">
+        <option value="">+ Add a product to compare</option>
+        @for (p of productService.products; track p.id) {
+          @if (!productService.compareIds().includes(p.id)) {
+            <option [value]="p.id">{{ p.name }}</option>
+          }
+        }
+      </select>
+    }
+  </div>
+</section>
+
+<section class="container">
+  @if (selected().length) {
+    <div class="by-card p-3 table-responsive">
+      <table class="table table-by align-middle mb-0 text-center">
+        <thead>
+          <tr>
+            <th class="text-start">Feature</th>
+            @for (p of selected(); track p.id) {
+              <th>
+                <img [src]="p.image" [alt]="p.name" class="product-img rounded-3 mb-2" height="110" />
+                <div class="text-white fw-semibold">{{ p.name }}</div>
+                <button class="btn btn-link btn-sm text-danger" (click)="productService.toggleCompare(p.id)">Remove</button>
+              </th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th class="text-start">Best Price</th>
+            @for (p of selected(); track p.id) {
+              <td [class.win]="winners().price === p.id">₹{{ productService.best(p).price | number }}<br /><small class="text-muted-by">{{ productService.best(p).store }}</small></td>
+            }
+          </tr>
+          <tr>
+            <th class="text-start">Rating</th>
+            @for (p of selected(); track p.id) {
+              <td [class.win]="winners().rating === p.id"><i class="fa-solid fa-star text-warning"></i> {{ p.rating }}</td>
+            }
+          </tr>
+          <tr>
+            <th class="text-start">Verdict</th>
+            @for (p of selected(); track p.id) {
+              <td [class.win]="winners().verdict === p.id">{{ productService.verdict(p).score }}/100<br /><small [style.color]="productService.verdict(p).color">{{ productService.verdict(p).label }}</small></td>
+            }
+          </tr>
+          <tr>
+            <th class="text-start">Warranty</th>
+            @for (p of selected(); track p.id) { <td>{{ p.warranty }}</td> }
+          </tr>
+          @for (key of specKeys(); track key) {
+            <tr>
+              <th class="text-start">{{ key }}</th>
+              @for (p of selected(); track p.id) { <td>{{ p.specs[key] || '—' }}</td> }
+            </tr>
+          }
+          <tr>
+            <th></th>
+            @for (p of selected(); track p.id) {
+              <td><a [routerLink]="['/products', p.id]" class="btn btn-pink btn-sm">Full Check</a></td>
+            }
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <div class="text-center py-5">
+      <i class="fa-solid fa-code-compare fs-1 text-pink"></i>
+      <p class="mt-3 text-muted-by">No products selected yet. Add some above or from the search page.</p>
+      <a routerLink="/search" class="btn btn-pink">Browse Products</a>
+    </div>
+  }
+</section>

@@ -1,0 +1,43 @@
+@if (auth.currentUser()) {
+  <section class="page-head">
+    <div class="container">
+      <span class="title-line"></span>
+      <h1 class="section-title">Price <span class="text-pink">Alerts</span></h1>
+      <p class="text-muted-by">Products you're watching. Set alerts from any product page.</p>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="d-flex flex-column gap-3">
+      @for (a of list(); track a.id) {
+        <div class="by-card p-3 d-flex flex-wrap align-items-center gap-3">
+          <img [src]="a.product.image" [alt]="a.product.name" class="thumb rounded-3" />
+          <div class="flex-grow-1">
+            <a [routerLink]="['/products', a.id]" class="text-white fw-semibold">{{ a.product.name }}</a>
+            <div class="small text-muted-by">Target ₹{{ a.target | number }} · Now ₹{{ a.current | number }}</div>
+          </div>
+          @if (a.dropped) {
+            <span class="status drop"><i class="fa-solid fa-bell"></i> Price dropped! Buy now</span>
+          } @else {
+            <span class="status wait"><i class="fa-regular fa-clock"></i> ₹{{ a.gap | number }} to go</span>
+          }
+          <button class="btn btn-outline-by btn-sm" (click)="productService.removeAlert(a.id)" aria-label="Remove alert">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </div>
+      } @empty {
+        <div class="text-center py-5">
+          <i class="fa-regular fa-bell fs-1 text-pink"></i>
+          <p class="mt-3 text-muted-by">No alerts yet. Open a product and set a target price.</p>
+          <a routerLink="/search" class="btn btn-pink">Find a Product</a>
+        </div>
+      }
+    </div>
+  </section>
+} @else {
+  <section class="container text-center py-5">
+    <i class="fa-solid fa-lock fs-1 text-pink"></i>
+    <h2 class="serif mt-3">Log in to see your price alerts</h2>
+    <a routerLink="/login" class="btn btn-pink mt-3">Login</a>
+  </section>
+}

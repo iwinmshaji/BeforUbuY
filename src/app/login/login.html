@@ -1,0 +1,17 @@
+<section class="container py-5">
+  <div class="auth-card by-card mx-auto p-4 p-md-5">
+    <h2 class="serif fw-bold text-center">Welcome <span class="text-pink">Back</span></h2>
+    <p class="text-muted-by text-center mb-4">Log in to manage your price alerts.</p>
+    <form (ngSubmit)="login()">
+      <label class="form-label small" for="email">Email</label>
+      <input id="email" type="email" name="email" class="form-control by-input mb-3" placeholder="you@example.com" [(ngModel)]="email" />
+      <label class="form-label small" for="password">Password</label>
+      <input id="password" type="password" name="password" class="form-control by-input mb-3" placeholder="••••••••" [(ngModel)]="password" />
+      @if (error) {
+        <p class="text-danger small">{{ error }}</p>
+      }
+      <button type="submit" class="btn btn-pink w-100">Login</button>
+    </form>
+    <p class="text-center small mt-4 mb-0">New here? <a routerLink="/register" class="text-pink">Create an account</a></p>
+  </div>
+</section>

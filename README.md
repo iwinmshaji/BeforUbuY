@@ -10,17 +10,24 @@ Search a product and see whether it's worth your money before you buy.
 - **Compare** up to 3 products side by side, with winners highlighted
 - **Best Deals**: sorted by discount, with "6-month low" tags
 - **Price Drop Alerts**: set a target price; the alerts page shows when it's reached (login required)
+- **Ask Gemini AI**: search any product not in the list (e.g. "iQOO Neo 10R") and get specs, estimated prices,
+  pros/cons, review summaries and the buy verdict. Runs through a Netlify Function so the API key stays on the server.
 - Login / Register, 404 page, responsive dark + pink UI
 
 ## Run
 ```bash
-npm install -g @angular/cli   # once, if you don't have the ng command
+npm install -g @angular/cli netlify-cli   # once
 npm install
-ng serve                      # open http://localhost:4200
+copy .env.example .env                    # Windows (mac/linux: cp), then paste your Gemini key in .env
+netlify dev                               # open http://localhost:8888 (Angular + Gemini function)
 ```
+`ng serve` still works for everything except the Ask Gemini AI button.
 
-Tests: `ng test` · Build: `ng build`
+## Deploy (Netlify)
+Site configuration → Environment variables → add `GEMINI_API_KEY` → then Deploys → Trigger deploy.
+
+Tests: `ng test` · Function check: `node scripts/check-analyze.mjs` · Build: `ng build`
 
 Bootstrap 5, Font Awesome and Google Fonts load from CDN in `src/index.html`.
-Product data is demo data in `src/app/services/product.ts`; users and alerts are stored in localStorage (no backend, no API keys).
+Product data is demo data in `src/app/services/product.ts`; users, alerts and AI-checked products are stored in localStorage. The only backend is `netlify/functions/analyze.mjs`.
 Deploys to Netlify using `netlify.toml`.

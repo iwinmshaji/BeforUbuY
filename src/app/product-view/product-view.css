@@ -43,3 +43,4 @@
   background: linear-gradient(#ff7cc4, var(--pink-dark));
 }
 .review { border-top: 1px solid #262626; padding: 10px 0; }
+.ai-note { background: rgba(230, 57, 155, 0.1); border: 1px solid rgba(230, 57, 155, 0.4); color: #f3c4de; }

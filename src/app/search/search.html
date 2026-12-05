@@ -15,6 +15,25 @@
 </section>
 
 <section class="container">
+  @if (query().trim().length > 1) {
+    <div class="ai-box by-card p-3 mb-4 d-flex flex-wrap align-items-center gap-3">
+      <i class="fa-solid fa-wand-magic-sparkles fs-3 text-pink"></i>
+      <div class="flex-grow-1">
+        <strong>Can't find it? Ask Gemini AI about "{{ query() }}"</strong>
+        <div class="small text-muted-by">Get specs, estimated prices, pros &amp; cons and a buy verdict for any product.</div>
+      </div>
+      <button class="btn btn-pink" (click)="askAi()" [disabled]="aiLoading()">
+        @if (aiLoading()) {
+          <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Checking...
+        } @else {
+          Ask Gemini AI
+        }
+      </button>
+      @if (aiError()) {
+        <p class="text-danger small w-100 mb-0" role="alert">{{ aiError() }}</p>
+      }
+    </div>
+  }
   <p class="text-muted-by small">{{ results().length }} product(s) found</p>
   <div class="row g-4">
     @for (p of results(); track p.id) {
@@ -47,7 +66,7 @@
     } @empty {
       <div class="text-center py-5">
         <i class="fa-solid fa-box-open fs-1 text-pink"></i>
-        <p class="mt-3 text-muted-by">No products match "{{ query() }}". Try "laptop" or "Apple".</p>
+        <p class="mt-3 text-muted-by">No saved products match "{{ query() }}". Use <strong class="text-pink">Ask Gemini AI</strong> above to check it.</p>
       </div>
     }
   </div>

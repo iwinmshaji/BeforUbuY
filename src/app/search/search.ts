@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -19,6 +19,21 @@ export class Search {
   category = computed(() => this.params()?.get('cat') || 'All');
   categories = ['All', ...this.productService.categories];
   results = computed(() => this.productService.search(this.query(), this.category()));
+  aiLoading = signal(false);
+  aiError = signal('');
+
+  async askAi() {
+    this.aiLoading.set(true);
+    this.aiError.set('');
+    try {
+      const product = await this.productService.askAi(this.query());
+      this.router.navigate(['/products', product.id]);
+    } catch (e) {
+      this.aiError.set((e as Error).message);
+    } finally {
+      this.aiLoading.set(false);
+    }
+  }
 
   // keeps the search in the URL so results can be shared / refreshed
   update(q: string, cat: string) {

@@ -4,6 +4,12 @@
   <section class="page-head">
     <div class="container">
       <a routerLink="/search" class="text-muted-by small"><i class="fa-solid fa-arrow-left"></i> Back to search</a>
+      @if (p.ai) {
+        <div class="alert ai-note mt-3 mb-0 small" role="note">
+          <i class="fa-solid fa-wand-magic-sparkles me-2"></i>Checked with <strong>Gemini AI</strong>. Prices and price history are
+          AI estimates, and reviews are summaries of common buyer opinions. Confirm the price on the store before buying.
+        </div>
+      }
       <div class="row g-4 mt-1 align-items-center">
         <div class="col-md-4">
           <img [src]="p.image" [alt]="p.name" class="product-img rounded-4" height="300" />
@@ -12,7 +18,7 @@
           <span class="badge-by">{{ p.category }}</span>
           <h1 class="serif fw-bold mt-2">{{ p.name }}</h1>
           <p class="text-muted-by">by {{ p.brand }} · <i class="fa-solid fa-star text-warning"></i> {{ p.rating }} ({{ p.reviewCount | number }} reviews)</p>
-          <p class="mb-1">Best price</p>
+          <p class="mb-1">{{ p.ai ? 'Estimated best price' : 'Best price' }}</p>
           <h2 class="fw-bold text-pink">₹{{ best.price | number }} <small class="fs-6 text-white">on {{ best.store }}</small></h2>
           <p class="small text-muted-by">You save up to ₹{{ productService.saving(p) | number }} vs the costliest store.</p>
           <div class="d-flex flex-wrap gap-2">
@@ -115,7 +121,7 @@
       <!-- pros cons + reviews -->
       <div class="col-lg-6">
         <div class="by-card p-4 h-100">
-          <h5 class="fw-semibold mb-3"><i class="fa-solid fa-comments text-pink"></i> What Customers Say</h5>
+          <h5 class="fw-semibold mb-3"><i class="fa-solid fa-comments text-pink"></i> What Customers Say @if (p.ai) { <span class="badge-by ms-1">AI summary</span> }</h5>
           <div class="row mb-3">
             <div class="col-6">
               @for (pro of p.pros; track pro) {
